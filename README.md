@@ -1,4 +1,3 @@
-
 # Auth Lab — Full Stack Authentication Service
 
 Applicazione full stack per la gestione dell'autenticazione degli utenti, sviluppata con Angular, Node.js, TypeScript, Prisma e PostgreSQL.
@@ -60,11 +59,9 @@ Non è necessario installare manualmente Node.js, Angular o PostgreSQL se si uti
 ### 1. Clonare il repository
 
 ```bash
-git clone <URL_DEL_REPOSITORY>
+git clone https://github.com/Marco-dev7/auth-lab.git
 cd auth-lab
 ```
-
-Sostituire `<URL_DEL_REPOSITORY>` con l'indirizzo GitHub del progetto.
 
 ### 2. Configurare le variabili d'ambiente
 
