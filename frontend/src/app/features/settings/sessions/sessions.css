@@ -1,0 +1,323 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.sessions-page {
+  min-height: 100vh;
+  padding: 0 24px 64px;
+}
+
+.sessions-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Intestazione */
+
+.sessions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 88px;
+  border-bottom: 1px solid #e5e5e7;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.brand-symbol {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0071e3;
+  font-size: 24px;
+}
+
+.back-link {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Titolo */
+
+.page-intro {
+  padding: 52px 0 36px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #6e6e73;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.page-intro h1 {
+  margin: 0 0 12px;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -1.2px;
+}
+
+.page-description {
+  margin: 0;
+  color: #6e6e73;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Scheda sessioni */
+
+.sessions-card {
+  margin-bottom: 24px;
+  padding: 32px;
+  border: 1px solid #e5e5e7;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.035);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.card-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #eaf3ff;
+  color: #0071e3;
+  font-size: 23px;
+}
+
+.card-heading h2 {
+  margin: 0 0 5px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.card-heading p {
+  margin: 0;
+  color: #6e6e73;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.session-count {
+  margin: 0 0 16px;
+  color: #6e6e73;
+  font-size: 13px;
+}
+
+/* Elenco sessioni */
+
+.sessions-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 0;
+  border-top: 1px solid #f0f0f2;
+}
+
+.session-details {
+  min-width: 0;
+  flex: 1;
+}
+
+.session-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.session-title-row h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.current-badge {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #e8f5ec;
+  color: #248a3d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.session-id {
+  margin: 0 0 12px;
+  color: #6e6e73;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.session-date {
+  margin: 5px 0;
+  color: #6e6e73;
+  font-size: 12px;
+}
+
+/* Pulsanti di revoca */
+
+.revoke-button {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #f0c3c3;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #c93434;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.revoke-button:hover:not(:disabled) {
+  background: #fff0f0;
+  border-color: #dc9d9d;
+}
+
+.revoke-button:disabled,
+.logout-all-button:disabled {
+  opacity: 0.55;
+}
+
+/* Logout globale */
+
+.danger-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 32px;
+  border: 1px solid #f0d1d1;
+  border-radius: 22px;
+  background: #fffafa;
+}
+
+.danger-content h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.danger-content p {
+  max-width: 430px;
+  margin: 0;
+  color: #6e6e73;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.logout-all-button {
+  flex-shrink: 0;
+  min-height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: #c93434;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.logout-all-button:hover:not(:disabled) {
+  background: #a92525;
+}
+
+/* Messaggi */
+
+.state-message {
+  color: #6e6e73;
+  font-size: 14px;
+}
+
+.success-message,
+.error-message {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.success-message {
+  background: #e8f5ec;
+  color: #248a3d;
+}
+
+.error-message {
+  background: #fff0f0;
+  color: #c93434;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .sessions-page {
+    padding: 0 16px 40px;
+  }
+
+  .sessions-header {
+    min-height: 76px;
+  }
+
+  .page-intro {
+    padding: 36px 0 28px;
+  }
+
+  .page-intro h1 {
+    font-size: 29px;
+  }
+
+  .sessions-card {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+
+  .session-item,
+  .danger-card {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .revoke-button,
+  .logout-all-button {
+    width: 100%;
+  }
+
+  .danger-card {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+}

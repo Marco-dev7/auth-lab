@@ -1,0 +1,22 @@
+# Variabili d'ambiente e segreti
+.env
+.env.*
+!.env.example
+
+# Dipendenze
+node_modules/
+
+# File generati
+dist/
+coverage/
+*.tsbuildinfo
+
+# File di sistema
+.DS_Store
+Thumbs.db
+
+# File locali degli assistenti AI
+.agents/
+.claude/
+.windsurf/
+backend/skills-lock.json

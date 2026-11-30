@@ -1,0 +1,133 @@
+<main class="sessions-page">
+  <div class="sessions-container">
+
+    <header class="sessions-header">
+      <div class="brand">
+        <span class="brand-symbol" aria-hidden="true">✦</span>
+        <span>Auth Lab</span>
+      </div>
+
+      <a class="back-link" routerLink="/dashboard">
+        Torna alla dashboard
+      </a>
+    </header>
+
+    <div class="page-intro">
+      <p class="eyebrow">SICUREZZA ACCOUNT</p>
+      <h1>Le tue sessioni</h1>
+      <p class="page-description">
+        Visualizza gli accessi attivi e gestisci la sicurezza del tuo account.
+      </p>
+    </div>
+
+    @if (revokeMessage()) {
+      <p class="success-message" role="status">
+        {{ revokeMessage() }}
+      </p>
+    }
+
+    <section class="sessions-card">
+      <div class="card-heading">
+        <div class="card-icon" aria-hidden="true">◉</div>
+
+        <div>
+          <h2>Sessioni attive</h2>
+          <p>Dispositivi e accessi collegati al tuo account</p>
+        </div>
+      </div>
+
+      @if (isLoading()) {
+        <p class="state-message" role="status">
+          Caricamento delle sessioni...
+        </p>
+      } @else if (errorMessage()) {
+        <p class="error-message" role="alert">
+          {{ errorMessage() }}
+        </p>
+      } @else if (sessions().length === 0) {
+        <p class="state-message">
+          Nessuna sessione attiva trovata.
+        </p>
+      } @else {
+        <p class="session-count">
+          Numero di sessioni attive: {{ sessions().length }}
+        </p>
+
+        <ul class="sessions-list">
+          @for (session of sessions(); track session.id) {
+            <li class="session-item">
+              <div class="session-details">
+                <div class="session-title-row">
+                  <h3>
+                    @if (session.current) {
+                      Sessione corrente
+                    } @else {
+                      Altra sessione
+                    }
+                  </h3>
+
+                  @if (session.current) {
+                    <span class="current-badge">Corrente</span>
+                  }
+                </div>
+
+                <p class="session-id">
+                  ID: {{ session.id }}
+                </p>
+
+                <p class="session-date">
+                  Creata il:
+                  {{ session.createdAt | date:'dd/MM/yyyy HH:mm' }}
+                </p>
+
+                <p class="session-date">
+                  Scade il:
+                  {{ session.expiresAt | date:'dd/MM/yyyy HH:mm' }}
+                </p>
+              </div>
+
+              <button
+                class="revoke-button"
+                type="button"
+                (click)="onRevokeSession(session.id)"
+                [disabled]="revokingSessionId() !== null || isLoggingOutAll()"
+              >
+                @if (revokingSessionId() === session.id) {
+                  Revoca in corso...
+                } @else if (session.current) {
+                  Revoca ed esci
+                } @else {
+                  Revoca sessione
+                }
+              </button>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <section class="danger-card">
+      <div class="danger-content">
+        <h2>Disconnetti tutti i dispositivi</h2>
+        <p>
+          Revoca tutte le sessioni attive del tuo account,
+          inclusa quella corrente.
+        </p>
+      </div>
+
+      <button
+        class="logout-all-button"
+        type="button"
+        (click)="onLogoutAll()"
+        [disabled]="isLoggingOutAll() || revokingSessionId() !== null"
+      >
+        @if (isLoggingOutAll()) {
+          Disconnessione in corso...
+        } @else {
+          Logout da tutti i dispositivi
+        }
+      </button>
+    </section>
+
+  </div>
+</main>

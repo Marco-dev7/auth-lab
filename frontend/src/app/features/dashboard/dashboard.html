@@ -1,0 +1,95 @@
+<main class="dashboard-page">
+  <div class="dashboard-container">
+
+    <header class="dashboard-header">
+      <div class="brand">
+        <span class="brand-symbol" aria-hidden="true">✦</span>
+        <span>Auth Lab</span>
+      </div>
+
+      <nav class="header-actions" aria-label="Navigazione account">
+        <a
+          class="sessions-link"
+          routerLink="/settings/sessions"
+        >
+          Le tue sessioni
+        </a>
+
+        <button
+          class="logout-button"
+          type="button"
+          (click)="onLogout()"
+        >
+          Esci
+        </button>
+      </nav>
+    </header>
+
+    <div class="welcome-section">
+      <p class="eyebrow">AREA PERSONALE</p>
+      <h1>La tua dashboard</h1>
+      <p class="welcome-description">
+        Visualizza le informazioni del tuo account e i dati protetti.
+      </p>
+    </div>
+
+    @if (user(); as currentUser) {
+      <section class="dashboard-card">
+        <div class="card-heading">
+          <div class="card-icon" aria-hidden="true">◉</div>
+
+          <div>
+            <h2>Il tuo account</h2>
+            <p>Informazioni del profilo autenticato</p>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Email</span>
+          <span class="info-value">{{ currentUser.email }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">ID utente</span>
+          <span class="info-value">{{ currentUser.id }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Stato</span>
+          <span class="status-badge">Sessione attiva</span>
+        </div>
+      </section>
+    }
+
+    <section class="dashboard-card">
+      <div class="card-heading">
+        <div class="card-icon protected-icon" aria-hidden="true">◆</div>
+
+        <div>
+          <h2>Dati riservati</h2>
+          <p>Informazioni accessibili solo agli utenti autenticati</p>
+        </div>
+      </div>
+
+      @if (isLoading()) {
+        <p class="state-message" role="status">
+          Caricamento dei dati riservati...
+        </p>
+      } @else if (errorMessage()) {
+        <p class="error-message" role="alert">
+          {{ errorMessage() }}
+        </p>
+      } @else if (privateData(); as data) {
+        <div class="private-data-content">
+          <p class="private-message">{{ data.message }}</p>
+
+          <div class="info-row">
+            <span class="info-label">ID utente</span>
+            <span class="info-value">{{ data.userId }}</span>
+          </div>
+        </div>
+      }
+    </section>
+
+  </div>
+</main>

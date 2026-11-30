@@ -1,0 +1,67 @@
+<main class="auth-page">
+  <section class="auth-card">
+    <div class="auth-header">
+      <div class="auth-symbol" aria-hidden="true">✦</div>
+
+      <h1>Accedi al tuo account</h1>
+      <p>Inserisci le tue credenziali per continuare.</p>
+    </div>
+
+    <form (submit)="onSubmit($event)">
+      <div class="form-field">
+        <label for="email">Email</label>
+
+        <input
+          id="email"
+          type="email"
+          [formField]="loginForm.email"
+          autocomplete="email"
+          placeholder="nome@esempio.com"
+        />
+
+        @if (loginForm.email().touched() && loginForm.email().invalid()) {
+          @for (error of loginForm.email().errors(); track error.kind) {
+            <p class="error">{{ error.message }}</p>
+          }
+        }
+      </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+
+        <input
+          id="password"
+          type="password"
+          [formField]="loginForm.password"
+          autocomplete="current-password"
+          placeholder="Inserisci la password"
+        />
+
+        @if (loginForm.password().touched() && loginForm.password().invalid()) {
+          @for (error of loginForm.password().errors(); track error.kind) {
+            <p class="error">{{ error.message }}</p>
+          }
+        }
+      </div>
+
+      @if (errorMessage()) {
+        <p class="error form-error" role="alert">
+          {{ errorMessage() }}
+        </p>
+      }
+
+      <button
+        class="primary-button"
+        type="submit"
+        [disabled]="loginForm().invalid() || isLoading()"
+      >
+        {{ isLoading() ? 'Accesso in corso...' : 'Continua' }}
+      </button>
+    </form>
+
+    <p class="auth-footer">
+        Non hai un account?
+        <a routerLink="/register">Registrati</a>
+    </p>
+  </section>
+</main>
